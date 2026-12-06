@@ -58,15 +58,15 @@
     <main id="top">
       <section class="hero">
         <div class="hero-copy reveal">
-          <p class="eyebrow">AI systems / LLM orchestration / voice agents</p>
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> AI systems / MCP / multi-agent orchestration / voice AI</p>
           <h1>
-            I build AI systems that forecast, listen, reason, and coordinate.
+            I build production AI systems that forecast, listen, reason, and coordinate.
           </h1>
           <p class="hero-text">
-            AI Engineer focused on agent-based systems, chatbot design, LLM
-            integration, and real-time NLP applications. I turn experimental AI
-            ideas into working products using LangChain, LangGraph, LangSmith,
-            FastAPI, Streamlit, OpenAI APIs, Whisper, and Python.
+            Agentic AI Engineer &amp; Technical Officer (ECIL) with an aerospace
+            background (HAL). I architect multi-agent workflows, custom MCP
+            servers, real-time voice/telephony agents, and predictive ML systems
+            using LangGraph, FastMCP, n8n, FastAPI, Docker, and Python.
           </p>
 
           <div class="hero-actions">
@@ -82,9 +82,9 @@
             <img src="assets/vikas-profile.jpg?v=4" alt="Portrait of Vikas Bayoju">
           </div>
           <div class="orbit-chip chip-one">LangGraph</div>
-          <div class="orbit-chip chip-two">RAG</div>
+          <div class="orbit-chip chip-two">FastMCP</div>
           <div class="orbit-chip chip-three">Voice AI</div>
-          <div class="orbit-chip chip-four">Forecasting</div>
+          <div class="orbit-chip chip-four">Predictive ML</div>
         </aside>
       </section>
 
@@ -98,8 +98,8 @@
           <p>Subscribers built with AI-assisted content workflows in one year.</p>
         </article>
         <article>
-          <span class="metric" data-count="5">0</span><span class="suffix">+</span>
-          <p>Applied AI builds across agents, voice, NLP, and forecasting.</p>
+          <span class="metric" data-count="20">0</span><span class="suffix">+</span>
+          <p>Production &amp; applied AI systems across agents, MCP, voice, and ML.</p>
         </article>
         <article>
           <span class="metric" data-count="8.59">0</span>
@@ -112,75 +112,144 @@
           <p class="eyebrow">Selected systems</p>
           <h2>Projects designed like product-grade AI workflows.</h2>
           <div class="filter-bar" aria-label="Project filters">
-            <button class="filter active" type="button" data-filter="all">All</button>
-            <button class="filter" type="button" data-filter="forecasting">Forecasting</button>
-            <button class="filter" type="button" data-filter="agents">Agents</button>
-            <button class="filter" type="button" data-filter="voice">Voice</button>
-            <button class="filter" type="button" data-filter="nlp">NLP</button>
+            <button class="filter active" type="button" data-filter="all">All (8)</button>
+            <button class="filter" type="button" data-filter="agents">Multi-Agent</button>
+            <button class="filter" type="button" data-filter="mcp">MCP &amp; Automation</button>
+            <button class="filter" type="button" data-filter="voice">Voice &amp; Multimodal</button>
+            <button class="filter" type="button" data-filter="ml">Predictive ML</button>
           </div>
         </div>
 
         <div class="system-grid">
-          <article class="system-card featured magnetic" data-project="forecasting agents">
+          <article class="system-card featured magnetic tilt-card" data-project="ml" data-modal-id="cargo">
             <div class="card-index">01</div>
             <div class="card-content">
-              <p class="system-type">Prize-winning maritime AI</p>
+              <p class="system-type">IIT Madras MAR-a-THON Winner · ₹10 Lakhs</p>
               <h3>AI Cargo Forecasting System</h3>
               <p>
-                Shortlisted and won 10 lakhs prize money at MAR-a-THON, conducted
-                at IIT Madras Research Park. The system focused on forecasting cargo
-                volumes and incentives for maritime planning, visibility, and
-                decision support.
+                End-to-end predictive analytics engine forecasting maritime cargo
+                throughput and incentive allocation across Indian ports. Awarded
+                the ₹10,00,000 Grand Prize at IIT Madras Research Park.
               </p>
               <ul class="detail-grid">
-                <li><span>Domain</span>India maritime sector</li>
-                <li><span>Core</span>Predictive analytics</li>
-                <li><span>Value</span>Cargo and incentive visibility</li>
+                <li><span>Impact</span>₹10 Lakhs 1st-place prize</li>
+                <li><span>Core</span>XGBoost / LightGBM time-series</li>
+                <li><span>Value</span>Port throughput &amp; incentive support</li>
               </ul>
             </div>
             <div class="card-tags">
-              <span>Forecasting</span>
+              <span>XGBoost</span>
+              <span>Time Series</span>
               <span>Maritime AI</span>
-              <span>Decision Support</span>
             </div>
           </article>
 
-          <article class="system-card magnetic" data-project="agents voice">
+          <article class="system-card magnetic tilt-card" data-project="agents voice" data-modal-id="telugu-studio">
             <div class="card-index">02</div>
             <div class="card-content">
-              <p class="system-type">Voice finance agent</p>
-              <h3>Multi-Agent Voice Finance Assistant</h3>
+              <p class="system-type">10-Agent Multimodal Pipeline</p>
+              <h3>Telugu AI Video Studio</h3>
               <p>
-                Modular assistant that delivers stock and portfolio updates using
-                specialized AI agents, LLM summarization, speech-to-text, and
-                text-to-speech.
+                Autonomous 10-agent pipeline transforming a portrait image and
+                Telugu script into a lip-synced talking-head video with
+                sub-millisecond Romanized subtitles (.srt).
               </p>
               <ul class="detail-grid">
-                <li><span>Agents</span>API, scraper, retriever, analysis, language</li>
-                <li><span>Interface</span>FastAPI and Streamlit</li>
-                <li><span>AI flow</span>Whisper, pyttsx3, RAG structure</li>
+                <li><span>Resilience</span>GPU→CPU fallback &amp; OOM chunking</li>
+                <li><span>Audio</span>Indic-Parler-TTS + Piper-TTS</li>
+                <li><span>Video</span>Wav2Lip + FFmpeg + AsyncIO</li>
               </ul>
             </div>
             <div class="card-tags">
-              <span>LangChain</span>
-              <span>Whisper</span>
-              <span>FastAPI</span>
+              <span>Multi-Agent</span>
+              <span>Wav2Lip</span>
+              <span>AsyncIO</span>
             </div>
           </article>
 
-          <article class="system-card magnetic" data-project="agents">
+          <article class="system-card magnetic tilt-card" data-project="mcp agents" data-modal-id="b2b-lead">
             <div class="card-index">03</div>
             <div class="card-content">
-              <p class="system-type">Human-in-the-loop support</p>
-              <h3>Multi-Agent Customer Support System</h3>
+              <p class="system-type">Custom MCP Server · B2B Automation</p>
+              <h3>Agentic B2B Lead Discovery Platform</h3>
               <p>
-                Support assistant using ReAct sub-agents, long-term memory flow,
-                LangGraph workflow control, and central supervisor coordination.
+                Automated B2B prospect discovery, scraping, and enrichment
+                platform orchestrated via n8n and a custom FastMCP server in
+                containerized Docker environments.
               </p>
               <ul class="detail-grid">
-                <li><span>Agents</span>verify_info, load_memory, invoice_info</li>
-                <li><span>Workflow</span>Prompt chaining and memory update</li>
-                <li><span>Stack</span>LangGraph and LangSmith</li>
+                <li><span>Protocol</span>Custom FastMCP tool server</li>
+                <li><span>Pipeline</span>Apify + LLM lead scoring</li>
+                <li><span>Deploy</span>Dockerized n8n engine</li>
+              </ul>
+            </div>
+            <div class="card-tags">
+              <span>FastMCP</span>
+              <span>n8n</span>
+              <span>Docker</span>
+            </div>
+          </article>
+
+          <article class="system-card magnetic tilt-card" data-project="mcp" data-modal-id="mcp-services">
+            <div class="card-index">04</div>
+            <div class="card-content">
+              <p class="system-type">Enterprise Microservices · RAG</p>
+              <h3>MCP Backend Services (5-Service Suite)</h3>
+              <p>
+                Five production-style MCP-enabled FastAPI microservices exposing
+                Leave Management, Issue Triage, Policy Sentinel, Market Snapshot,
+                and PDF Doc-QA to LLM agents.
+              </p>
+              <ul class="detail-grid">
+                <li><span>Services</span>5 standardized FastMCP tools</li>
+                <li><span>Retrieval</span>PDF RAG (PyPDF / PDFPlumber)</li>
+                <li><span>Backend</span>FastAPI + SQLite + JSON Schema</li>
+              </ul>
+            </div>
+            <div class="card-tags">
+              <span>FastAPI</span>
+              <span>FastMCP</span>
+              <span>RAG</span>
+            </div>
+          </article>
+
+          <article class="system-card magnetic tilt-card" data-project="voice agents" data-modal-id="telephony-voice">
+            <div class="card-index">05</div>
+            <div class="card-content">
+              <p class="system-type">Real-Time Telephony AI</p>
+              <h3>Conversational Voice Agent (Twilio + ElevenLabs)</h3>
+              <p>
+                End-to-end telephony voice automation answering inbound calls in
+                real time, resolving queries via Agentic RAG over Supabase, and
+                triggering post-call CRM actions.
+              </p>
+              <ul class="detail-grid">
+                <li><span>Telephony</span>Twilio webhooks + n8n</li>
+                <li><span>Voice</span>ElevenLabs low-latency TTS</li>
+                <li><span>Knowledge</span>Supabase Vector Store RAG</li>
+              </ul>
+            </div>
+            <div class="card-tags">
+              <span>Twilio</span>
+              <span>ElevenLabs</span>
+              <span>Supabase</span>
+            </div>
+          </article>
+
+          <article class="system-card magnetic tilt-card" data-project="agents" data-modal-id="customer-support">
+            <div class="card-index">06</div>
+            <div class="card-content">
+              <p class="system-type">Enterprise Stateful Agents</p>
+              <h3>Multi-Agent Customer Support System</h3>
+              <p>
+                Production-grade support assistant coordinating specialized ReAct
+                sub-agents with persistent long-term memory, human-in-the-loop
+                escalation, and LangSmith tracing.
+              </p>
+              <ul class="detail-grid">
+                <li><span>Supervisor</span>verify_info, load_memory, invoice_info</li>
+                <li><span>Control</span>LangGraph stateful routing</li>
+                <li><span>Eval</span>LangSmith trace &amp; latency eval</li>
               </ul>
             </div>
             <div class="card-tags">
@@ -190,47 +259,49 @@
             </div>
           </article>
 
-          <article class="system-card magnetic" data-project="nlp agents">
-            <div class="card-index">04</div>
+          <article class="system-card magnetic tilt-card" data-project="ml" data-modal-id="flight-pdm">
+            <div class="card-index">07</div>
             <div class="card-content">
-              <p class="system-type">NLP automation</p>
-              <h3>Sentiment Response Bot</h3>
+              <p class="system-type">Aerospace IoT &amp; Predictive ML</p>
+              <h3>Flight Data Monitoring &amp; Predictive Maintenance</h3>
               <p>
-                Feedback classification and response-generation agent with
-                Classifier, Responder, Logger, and Escalator modules.
+                Aerospace ML system monitoring flight telemetry and turbofan
+                engine sensors to detect anomalies and forecast Remaining Useful
+                Life (RUL) via an interactive Streamlit dashboard.
               </p>
               <ul class="detail-grid">
-                <li><span>Method</span>Few-shot prompts</li>
-                <li><span>Logic</span>Fallback handling</li>
-                <li><span>Output</span>Sentiment-tuned responses</li>
+                <li><span>Models</span>XGBoost, LightGBM, Scikit-learn</li>
+                <li><span>Target</span>Anomaly detection &amp; RUL</li>
+                <li><span>UI</span>Streamlit engineering dashboard</li>
               </ul>
             </div>
             <div class="card-tags">
-              <span>NLP</span>
-              <span>LLMs</span>
-              <span>Python</span>
+              <span>XGBoost</span>
+              <span>LightGBM</span>
+              <span>Aerospace ML</span>
             </div>
           </article>
 
-          <article class="system-card magnetic" data-project="voice">
-            <div class="card-index">05</div>
+          <article class="system-card magnetic tilt-card" data-project="voice agents" data-modal-id="voice-finance">
+            <div class="card-index">08</div>
             <div class="card-content">
-              <p class="system-type">Voice assistant</p>
-              <h3>Amazon Alexa Re-Engineered</h3>
+              <p class="system-type">Voice RAG Concierge</p>
+              <h3>Multi-Agent Voice Finance Assistant</h3>
               <p>
-                Voice AI agent using STT, OpenAI GPT-4 API, pyttsx3 TTS,
-                role-based prompts, intent classification, and function calling.
+                Voice-activated financial concierge delivering real-time stock
+                quotes, portfolio summaries, and macro sentiment using
+                specialized sub-agents and FAISS vector search.
               </p>
               <ul class="detail-grid">
-                <li><span>Flow</span>Listen, classify, call, respond</li>
-                <li><span>Model</span>GPT-4 API</li>
-                <li><span>Output</span>Dynamic voice interaction</li>
+                <li><span>Agents</span>API, Scraper, Retriever, Analysis</li>
+                <li><span>Retrieval</span>FAISS + Sentence Transformers</li>
+                <li><span>Voice</span>OpenAI Whisper STT + pyttsx3</li>
               </ul>
             </div>
             <div class="card-tags">
-              <span>GPT-4 API</span>
-              <span>STT</span>
-              <span>TTS</span>
+              <span>LangChain</span>
+              <span>FAISS</span>
+              <span>Whisper</span>
             </div>
           </article>
         </div>
@@ -264,21 +335,39 @@
 
         <div class="timeline">
           <article>
+            <span>Mar 2026 - Present</span>
+            <h3>Technical Officer (EVM Project) - ECIL</h3>
+            <p>
+              Technical Officer at Electronics Corporation of India Limited
+              (ECIL), supporting mission-critical Electronic Voting Machine
+              engineering, quality assurance, and field operations.
+            </p>
+          </article>
+          <article>
+            <span>Feb 2025 - Feb 2026</span>
+            <h3>Graduate Apprentice Trainee - Hindustan Aeronautics Limited (HAL)</h3>
+            <p>
+              Executed aerospace indigenisation and reverse-engineering projects
+              for SU-30 Navigation Systems (Avionics Division), including FAI
+              (AS9102) and AS9100D compliance.
+            </p>
+          </article>
+          <article>
             <span>May 2024 - Present</span>
             <h3>Agentic AI Developer - Independent Builder</h3>
             <p>
-              Designs and deploys AI workflows using multi-agent architectures,
-              LangChain, LangGraph, OpenAI APIs, Python microservices, reusable
-              agents, prompt workflows, and dynamic routing logic.
+              Architects production AI workflows using multi-agent systems,
+              custom FastMCP servers, LangGraph, CrewAI, n8n, Docker, and
+              real-time voice/telephony pipelines.
             </p>
           </article>
           <article>
             <span>May 2023 - May 2024</span>
             <h3>AI Motivational Content Creator</h3>
             <p>
-              Built a fully AI-driven motivational YouTube channel with 50K+
+              Built a fully AI-driven motivational YouTube channel to 50K+
               subscribers using TTS, LLM-based scriptwriting, avatar narration,
-              automated video generation, and multilingual voice models.
+              and automated video generation.
             </p>
           </article>
           <article>
@@ -341,6 +430,24 @@
       <p>Built with HTML, CSS, JavaScript, Canvas, and AI systems thinking.</p>
       <p>&copy; <span id="year"></span> Vikas Bayoju</p>
     </footer>
+
+    <div class="project-modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+      <div class="modal-backdrop" id="modalBackdrop"></div>
+      <div class="modal-panel">
+        <button class="modal-close" id="modalClose" type="button" aria-label="Close project details">&times;</button>
+        <p class="eyebrow" id="modalCategory"></p>
+        <h2 id="modalTitle"></h2>
+        <p class="modal-summary" id="modalSummary"></p>
+        <div class="modal-section">
+          <h3>Architecture &amp; Production Highlights</h3>
+          <ul id="modalHighlights"></ul>
+        </div>
+        <div class="modal-section">
+          <h3>Tech Stack</h3>
+          <div class="card-tags" id="modalTags"></div>
+        </div>
+      </div>
+    </div>
 
     <script src="script.js"></script>
   </body>

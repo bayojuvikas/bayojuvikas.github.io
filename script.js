@@ -98,23 +98,28 @@ document.querySelectorAll(".filter").forEach((button) => {
     });
     button.classList.add("active");
 
-    document.querySelectorAll("[data-project]").forEach((card) => {
+    document.querySelectorAll("[data-project]").forEach((card, idx) => {
       const categories = card.dataset.project.split(" ");
       const shouldHide = filter !== "all" && !categories.includes(filter);
       card.classList.toggle("hidden", shouldHide);
+      card.classList.remove("filter-in");
+      if (!shouldHide) {
+        void card.offsetWidth;
+        card.style.animationDelay = `${idx * 45}ms`;
+        card.classList.add("filter-in");
+      }
     });
   });
 });
 
 const stackConsole = document.querySelector("#stackConsole");
 const stackText = `const vikas = {
-  role: "AI Engineer",
-  languages: ["Python", "JavaScript basics", "Bash"],
-  orchestration: ["LangChain", "LangGraph", "LangSmith"],
-  interfaces: ["FastAPI", "Streamlit", "REST APIs"],
-  voice: ["Whisper", "pyttsx3", "STT/TTS"],
-  ml: ["PyTorch", "TensorFlow", "Scikit-learn"],
-  focus: "agentic systems that ship"
+  role: "Agentic AI Engineer",
+  orchestration: ["LangGraph", "LangChain", "CrewAI", "FastMCP", "n8n"],
+  interfaces: ["FastAPI", "Streamlit", "Docker", "REST / Webhooks"],
+  voice_media: ["ElevenLabs", "Twilio", "Whisper STT", "Wav2Lip", "Indic-Parler-TTS"],
+  retrieval_ml: ["FAISS", "Supabase Vector", "XGBoost", "LightGBM", "Scikit-learn"],
+  focus: "production-grade agentic systems"
 };`;
 
 let consoleStarted = false;
@@ -287,3 +292,159 @@ if (canvas && ctx) {
     pointer.active = false;
   });
 }
+
+
+// --- 3D Card Tilt & Project Detail Modal ---
+document.querySelectorAll(".tilt-card").forEach((card) => {
+  card.addEventListener("mousemove", (event) => {
+    const rect = card.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    card.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg) translateY(-4px)`;
+  });
+
+  card.addEventListener("mouseleave", () => {
+    card.style.transform = "";
+  });
+});
+
+const PROJECT_DETAILS = {
+  cargo: {
+    category: "Predictive Analytics · IIT Madras MAR-a-THON Winner",
+    title: "AI Cargo Forecasting System",
+    summary:
+      "Won the ₹10,00,000 (10 Lakhs) Grand Prize at MAR-a-THON, IIT Madras Research Park. Built an end-to-end predictive analytics engine forecasting maritime cargo throughput and incentive allocation across Indian ports.",
+    highlights: [
+      "Processed historical maritime logistics, shipping schedules, and terminal congestion data.",
+      "Trained high-accuracy time-series forecasting models with XGBoost, LightGBM, and Scikit-learn.",
+      "Formulated incentive recommendation algorithms for port authorities and logistics operators."
+    ],
+    tags: ["Python", "XGBoost", "LightGBM", "Scikit-learn", "Time Series", "Pandas"]
+  },
+  "telugu-studio": {
+    category: "Autonomous Multi-Agent · Multimodal AI",
+    title: "Telugu AI Video Studio",
+    summary:
+      "A 10-agent autonomous pipeline that transforms a single still portrait and Telugu script into a lip-synced talking-head video with sub-millisecond Romanized subtitles (.srt).",
+    highlights: [
+      "Coordinated 10 specialized agents (Environment Analyzer, Script Processor, TTS Synthesizer, Lip-Sync, Subtitle Generator, QA, Fallback Manager).",
+      "Implemented GPU→CPU automatic degradation, dynamic model downscaling, and sentence-chunking to prevent OOM crashes.",
+      "Dual TTS backends: Indic-Parler-TTS for native Telugu inflection and Piper-TTS for low-latency CPU fallback."
+    ],
+    tags: ["Python", "Wav2Lip", "Indic-Parler-TTS", "Piper-TTS", "FFmpeg", "AsyncIO", "Streamlit"]
+  },
+  "b2b-lead": {
+    category: "Agentic Automation · Custom MCP Server",
+    title: "Agentic B2B Lead Discovery & Enrichment Platform",
+    summary:
+      "Automated B2B prospect discovery, scraping, and data-enrichment platform orchestrated via n8n and a custom Model Context Protocol (MCP) server running in Docker.",
+    highlights: [
+      "Built a custom FastMCP server exposing business discovery, web crawling, and enrichment as standardized tool calls.",
+      "Integrated Apify Google Maps and social media Actors to extract business entities and executive contacts.",
+      "Implemented LLM-based lead scoring, multi-stage deduplication, and containerized n8n deployment."
+    ],
+    tags: ["Python", "FastMCP", "n8n", "Docker", "Apify", "LLMs"]
+  },
+  "mcp-services": {
+    category: "Model Context Protocol · Microservices & RAG",
+    title: "MCP Backend Services (5-Service Suite)",
+    summary:
+      "Five production-style MCP-enabled backend services exposing enterprise capabilities—Leave Management, Issue Triage, Policy & Security Sentinel, Market Snapshot, and PDF Doc-QA—to LLM agents.",
+    highlights: [
+      "Standardized backend interfaces using FastAPI and FastMCP with clean JSON schemas.",
+      "Built local document question-answering using RAG over complex PDF policy manuals (PyPDF / PDFPlumber).",
+      "Designed modular tool definitions for seamless agent integration."
+    ],
+    tags: ["Python", "FastAPI", "FastMCP", "RAG", "PyPDF", "SQLite"]
+  },
+  "telephony-voice": {
+    category: "Real-Time Telephony Voice AI · Agentic RAG",
+    title: "Conversational Voice Agent (Twilio + ElevenLabs)",
+    summary:
+      "End-to-end voice automation pipeline connected to real telephony lines that answers inbound calls, processes speech in real time, and resolves queries using Agentic RAG over Supabase.",
+    highlights: [
+      "Integrated Twilio telephony webhooks with n8n and ElevenLabs ultra low-latency conversational voice.",
+      "Built an Agentic RAG retrieval pipeline pulling company policies from a Supabase Vector Store during live calls.",
+      "Automated call transcript logging and post-call CRM action items."
+    ],
+    tags: ["n8n", "Twilio", "ElevenLabs", "Supabase Vector", "OpenAI", "Agentic RAG"]
+  },
+  "customer-support": {
+    category: "Enterprise LLM Workflows · Stateful Agents",
+    title: "Multi-Agent Customer Support System",
+    summary:
+      "Production-grade enterprise customer support assistant coordinating specialized ReAct sub-agents with stateful conversation memory and human-in-the-loop oversight.",
+    highlights: [
+      "Central LangGraph Supervisor coordinating verify_info, load_memory, and invoice_info sub-agents.",
+      "Persistent long-term conversation memory and human-in-the-loop escalation for unresolved inquiries.",
+      "Instrumented end-to-end trace tracking, prompt regression testing, and latency evaluation via LangSmith."
+    ],
+    tags: ["Python", "LangGraph", "LangSmith", "ReAct", "Vector Store"]
+  },
+  "flight-pdm": {
+    category: "Aerospace ML · Predictive Maintenance",
+    title: "Flight Data Monitoring & Predictive Maintenance",
+    summary:
+      "Aerospace ML system monitoring flight telemetry and turbofan engine sensor data to detect anomalies and predict Remaining Useful Life (RUL) of mission-critical hardware.",
+    highlights: [
+      "Processed high-dimensional flight telemetry, vibration, and thermal sensor streams.",
+      "Engineered features and trained anomaly classification & RUL regression models (XGBoost, LightGBM, Scikit-learn).",
+      "Deployed an interactive Streamlit engineering dashboard displaying health scores and maintenance alerts."
+    ],
+    tags: ["Python", "XGBoost", "LightGBM", "Scikit-learn", "Streamlit", "Pandas"]
+  },
+  "voice-finance": {
+    category: "Voice AI · Multi-Agent RAG",
+    title: "Multi-Agent Voice Finance Assistant",
+    summary:
+      "Voice-activated financial concierge delivering real-time stock quotes, portfolio summaries, and macroeconomic sentiment analysis through collaborative sub-agents and FAISS vector search.",
+    highlights: [
+      "Modular workflow: API Agent, Web Scraper Agent, Document Retriever, Financial Analysis, and Synthesis Agent.",
+      "Semantic retrieval over financial documents using FAISS vector indexing and Sentence Transformers.",
+      "Dual-interface architecture: FastAPI backend + Streamlit dashboard with Whisper STT and pyttsx3 TTS."
+    ],
+    tags: ["Python", "LangChain", "FastAPI", "FAISS", "Whisper", "Streamlit"]
+  }
+};
+
+const modal = document.querySelector("#projectModal");
+const modalBackdrop = document.querySelector("#modalBackdrop");
+const modalClose = document.querySelector("#modalClose");
+const modalCategory = document.querySelector("#modalCategory");
+const modalTitle = document.querySelector("#modalTitle");
+const modalSummary = document.querySelector("#modalSummary");
+const modalHighlights = document.querySelector("#modalHighlights");
+const modalTags = document.querySelector("#modalTags");
+
+function openProjectModal(id) {
+  const data = PROJECT_DETAILS[id];
+  if (!data || !modal) return;
+
+  modalCategory.textContent = data.category;
+  modalTitle.textContent = data.title;
+  modalSummary.textContent = data.summary;
+  modalHighlights.innerHTML = data.highlights.map((item) => `<li>${item}</li>`).join("");
+  modalTags.innerHTML = data.tags.map((tag) => `<span>${tag}</span>`).join("");
+  modal.hidden = false;
+  document.body.style.overflow = "hidden";
+}
+
+function closeProjectModal() {
+  if (!modal) return;
+  modal.hidden = true;
+  document.body.style.overflow = "";
+}
+
+document.querySelectorAll("[data-modal-id]").forEach((card) => {
+  card.addEventListener("click", () => {
+    openProjectModal(card.dataset.modalId);
+  });
+});
+
+if (modalClose) modalClose.addEventListener("click", closeProjectModal);
+if (modalBackdrop) modalBackdrop.addEventListener("click", closeProjectModal);
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && modal && !modal.hidden) {
+    closeProjectModal();
+  }
+});
