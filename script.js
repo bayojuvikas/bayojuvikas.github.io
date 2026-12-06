@@ -309,17 +309,17 @@ document.querySelectorAll(".tilt-card").forEach((card) => {
 });
 
 const PROJECT_DETAILS = {
-  cargo: {
-    category: "Predictive Analytics · IIT Madras MAR-a-THON Winner",
-    title: "AI Cargo Forecasting System",
+  "legal-saas": {
+    category: "Generative AI SaaS · Document Intelligence · LegalTech",
+    title: "SaaS Legal Assistant & Document Drafting Platform",
     summary:
-      "Won the ₹10,00,000 (10 Lakhs) Grand Prize at MAR-a-THON, IIT Madras Research Park. Built an end-to-end predictive analytics engine forecasting maritime cargo throughput and incentive allocation across Indian ports.",
+      "A commercial-grade SaaS legal assistant that guides users through conversational discovery interviews to automatically draft, validate, and export customized legal contracts (NDA, consulting agreements) as formatted PDFs.",
     highlights: [
-      "Processed historical maritime logistics, shipping schedules, and terminal congestion data.",
-      "Trained high-accuracy time-series forecasting models with XGBoost, LightGBM, and Scikit-learn.",
-      "Formulated incentive recommendation algorithms for port authorities and logistics operators."
+      "Designed conversational intake forms where the LLM collects business requirements and dynamically validates contract clauses.",
+      "Integrated server-side HTML-to-PDF compilation engines generating standard legal formatting, page numbers, and execution signatures.",
+      "Built with automated unit tests and error handling to ensure consistent contractual clause rendering."
     ],
-    tags: ["Python", "XGBoost", "LightGBM", "Scikit-learn", "Time Series", "Pandas"]
+    tags: ["Python", "FastAPI", "Anthropic Claude", "Jinja2", "HTML-to-PDF"]
   },
   "telugu-studio": {
     category: "Autonomous Multi-Agent · Multimodal AI",
