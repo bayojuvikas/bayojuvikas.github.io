@@ -381,17 +381,17 @@ const PROJECT_DETAILS = {
     ],
     tags: ["Python", "LangGraph", "LangSmith", "ReAct", "Vector Store"]
   },
-  "flight-pdm": {
-    category: "Aerospace ML · Predictive Maintenance",
-    title: "Flight Data Monitoring & Predictive Maintenance",
+  "deep-research": {
+    category: "Autonomous Research Teams · Hierarchical Multi-Agent",
+    title: "Deep Research Multi-Agent Team",
     summary:
-      "Aerospace ML system monitoring flight telemetry and turbofan engine sensor data to detect anomalies and predict Remaining Useful Life (RUL) of mission-critical hardware.",
+      "An autonomous research pipeline built with CrewAI that accepts high-level research topics, delegates sub-tasks across specialized agents, scrapes and cross-references web findings, and compiles structured analytical dossiers.",
     highlights: [
-      "Processed high-dimensional flight telemetry, vibration, and thermal sensor streams.",
-      "Engineered features and trained anomaly classification & RUL regression models (XGBoost, LightGBM, Scikit-learn).",
-      "Deployed an interactive Streamlit engineering dashboard displaying health scores and maintenance alerts."
+      "Orchestrated a hierarchical team: Lead Research Director, Web Data Miner, Fact Checker, and Executive Editor.",
+      "Configured task dependencies and automated handoffs with hallucination mitigation and fact-checking stages.",
+      "Generated publication-ready Markdown dossiers citing live web sources and key statistics."
     ],
-    tags: ["Python", "XGBoost", "LightGBM", "Scikit-learn", "Streamlit", "Pandas"]
+    tags: ["Python", "CrewAI", "Serper / Tavily", "LLMs", "Markdown"]
   },
   "voice-finance": {
     category: "Voice AI · Multi-Agent RAG",
